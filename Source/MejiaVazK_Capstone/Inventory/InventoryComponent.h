@@ -113,6 +113,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Inventory")
 	bool HasFreeSlot(EItemType Type) const;
 
+	/** Reemplaza todo el inventario sin avisos ni mensajes (para cargar o pasar el progreso a otro mapa). */
+	UFUNCTION(BlueprintCallable, Category = "Inventory")
+	void RestoreEntries(const TArray<FInventoryEntry>& NewEntries);
+
 	/** Vacia el inventario (por si mas adelante la muerte lo castiga). */
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	void ClearAll();

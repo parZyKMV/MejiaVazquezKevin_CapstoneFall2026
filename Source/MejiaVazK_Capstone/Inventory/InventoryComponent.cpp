@@ -211,3 +211,20 @@ void UInventoryComponent::ClearAll()
 	Entries.Reset();
 	OnInventoryChanged.Broadcast(nullptr, 0, 0);
 }
+
+void UInventoryComponent::RestoreEntries(const TArray<FInventoryEntry>& NewEntries)
+{
+	Entries.Reset();
+	for (const FInventoryEntry& Source : NewEntries)
+	{
+		if (Source.Item && Source.Count > 0 && !FindEntry(Source.Item))
+		{
+			FInventoryEntry& Added = Entries.AddDefaulted_GetRef();
+			Added.Item = Source.Item;
+			Added.Count = FMath::Min(Source.Count, MaxPerItem);
+		}
+	}
+
+	// Sin un objeto concreto: la interfaz solo necesita saber que cambio.
+	OnInventoryChanged.Broadcast(nullptr, 0, 0);
+}
